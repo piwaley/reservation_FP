@@ -1,0 +1,35 @@
+<div class="avatar-menu-container">
+  <!-- Avatar -->
+  <div 
+    class="avatar"
+    [class.active]="showMenu"
+    (click)="toggleMenu()"
+  >
+    {{ userInitials }}
+  </div>
+
+  <!-- Menu déroulant -->
+  <div class="dropdown-menu" *ngIf="showMenu">
+    <!-- En-tête du menu -->
+    <div class="menu-header">
+      <div class="menu-header-title">Mon compte</div>
+      <div class="menu-header-user" *ngIf="username">
+        <strong>{{ username }}</strong>
+      </div>
+      <div class="menu-header-duration" *ngIf="sessionDuration">
+        <small>Session: {{ sessionDuration }}</small>
+      </div>
+    </div>
+
+    <!-- Options du menu -->
+    <div class="menu-body">
+      <button 
+        class="menu-item logout-item"
+        (click)="onLogout()"
+      >
+        <span class="menu-item-icon">🚪</span>
+        <span class="menu-item-text">Déconnexion</span>
+      </button>
+    </div>
+  </div>
+</div>

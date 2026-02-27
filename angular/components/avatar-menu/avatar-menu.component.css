@@ -1,0 +1,135 @@
+.avatar-menu-container {
+  position: relative;
+}
+
+/* Avatar */
+.avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #198754 0%, #25a55e 100%);
+  border: 3px solid rgba(255, 193, 7, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(25, 135, 84, 0.4);
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  user-select: none;
+}
+
+.avatar:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(25, 135, 84, 0.6);
+}
+
+.avatar.active {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(25, 135, 84, 0.6);
+  border-color: rgba(255, 193, 7, 0.8);
+}
+
+/* Menu déroulant */
+.dropdown-menu {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(15px);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(255, 193, 7, 0.3);
+  min-width: 220px;
+  z-index: 1000;
+  overflow: hidden;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* En-tête du menu */
+.menu-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(25, 135, 84, 0.05);
+}
+
+.menu-header-title {
+  font-size: 0.85rem;
+  color: #6c757d;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.menu-header-user {
+  font-size: 0.95rem;
+  color: #198754;
+  margin-bottom: 2px;
+}
+
+.menu-header-duration {
+  font-size: 0.75rem;
+  color: #6c757d;
+  opacity: 0.8;
+}
+
+/* Corps du menu */
+.menu-body {
+  padding: 0;
+}
+
+.menu-item {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-item:hover {
+  background: rgba(220, 53, 69, 0.1);
+}
+
+.logout-item {
+  color: #dc3545;
+}
+
+.menu-item-icon {
+  font-size: 1.1rem;
+}
+
+.menu-item-text {
+  flex: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dropdown-menu {
+    min-width: 200px;
+  }
+
+  .avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+}

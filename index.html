@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ministère de la Fonction Publique, du Travail et de la Réforme du Service public</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Styles personnalisés -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- En-tête fusionné avec bienvenue -->
+    <header class="py-3">
+        <div class="container">
+            <div class="row align-items-center justify-content-between">
+                <div class="col-auto d-flex align-items-center">
+                    <img 
+                        src="img/logo.png"
+                        alt="Logo"
+                        class="rounded me-3"
+                        style="width: 60px; height: 60px; object-fit: cover;"
+                    />
+                    <h1 class="h6 mb-0 fw-bold text-white" style="line-height: 1.4; opacity: 0.9;">
+                        Ministère de la Fonction Publique,<br>
+                        du Travail et de la Réforme du Service public
+                    </h1>
+                </div>
+                
+                <!-- Date et heure -->
+                <div class="col-auto">
+                    <div class="datetime-widget">
+                        <div class="text-center">
+                            <div class="d-flex align-items-center justify-content-center mb-1">
+                                <i class="fas fa-clock me-2 datetime-icon" style="font-size: 16px;"></i>
+                                <div class="datetime-time" id="currentTime">--:--:--</div>
+                            </div>
+                            <div class="datetime-date" id="currentDate">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-auto">
+                    <h2 class="mb-0 text-white" style="font-size: 1.3rem; font-family: inherit;">
+                        Bienvenue à la salle <span class="manko-title">Manko</span>
+                    </h2>
+                </div>
+
+                <!-- Avatar avec menu déroulant -->
+                <div class="col-auto" style="position: relative;">
+                    <div id="avatarButton" onclick="toggleAvatarMenu()" style="
+                        width: 45px;
+                        height: 45px;
+                        border-radius: 50%;
+                        background: linear-gradient(135deg, #198754 0%, #25a55e 100%);
+                        border: 3px solid rgba(255, 193, 7, 0.5);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        transition: all 0.3s;
+                        box-shadow: 0 4px 12px rgba(25, 135, 84, 0.4);
+                        color: white;
+                        font-size: 1.2rem;
+                        font-weight: bold;
+                    " onmouseover="this.style.transform='scale(1.1)'; this.style.boxShadow='0 6px 20px rgba(25, 135, 84, 0.6)';" onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 12px rgba(25, 135, 84, 0.4)';">
+                        👤
+                    </div>
+
+                    <!-- Menu déroulant -->
+                    <div id="avatarMenu" style="
+                        display: none;
+                        position: absolute;
+                        top: 55px;
+                        right: 0;
+                        background: rgba(255, 255, 255, 0.98);
+                        backdrop-filter: blur(15px);
+                        border-radius: 12px;
+                        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+                        border: 2px solid rgba(255, 193, 7, 0.3);
+                        min-width: 180px;
+                        z-index: 1000;
+                        overflow: hidden;
+                    ">
+                        <div style="
+                            padding: 12px 16px;
+                            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+                            background: rgba(25, 135, 84, 0.05);
+                            font-size: 0.85rem;
+                            color: #6c757d;
+                            font-weight: bold;
+                        ">
+                            Mon compte
+                        </div>
+                        <button onclick="logout()" style="
+                            width: 100%;
+                            padding: 12px 16px;
+                            border: none;
+                            background: transparent;
+                            text-align: left;
+                            cursor: pointer;
+                            font-size: 0.9rem;
+                            color: #dc3545;
+                            font-weight: 600;
+                            transition: all 0.2s;
+                            display: flex;
+                            align-items: center;
+                            gap: 10px;
+                        " onmouseover="this.style.background='rgba(220, 53, 69, 0.1)';" onmouseout="this.style.background='transparent';">
+                            🚪 Déconnexion
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenu principal -->
+    <main>
+        <div class="container h-100 py-4">
+            <div class="row g-4 h-100">
+                <!-- Carte de statut et informations -->
+                <div class="col-lg-4">
+                    <div class="card shadow-lg h-100">
+                        <div class="card-header card-header-custom">
+                            <h6 class="mb-0 fw-bold">Salle Manko</h6>
+                        </div>
+                        <div class="card-body">
+                            <!-- Statut -->
+                            <div class="mb-3 p-3" style="background-color: rgba(25, 135, 84, 0.08); border-radius: 12px; border: 1px solid rgba(25, 135, 84, 0.15);">
+                                <h6 class="text-muted mb-3 small fw-bold">
+                                    <i class="fas fa-info-circle me-2"></i>
+                                    Statut actuel
+                                </h6>
+                                <div id="statusDisplay">
+                                    <!-- Le contenu sera mis à jour par JavaScript -->
+                                </div>
+                            </div>
+
+                            <!-- Capacité -->
+                            <div class="mb-3 p-3" style="background-color: rgba(25, 135, 84, 0.05); border-radius: 10px; border: 1px solid rgba(25, 135, 84, 0.1);">
+                                <h6 class="text-muted mb-2 small fw-bold">
+                                    <i class="fas fa-users me-2"></i>
+                                    Capacité
+                                </h6>
+                                <p class="mb-0 fw-bold text-custom-green" style="font-size: 0.95rem;">50 personnes</p>
+                            </div>
+
+                            <!-- Équipements -->
+                            <div class="mb-3">
+                                <h6 class="text-muted mb-3 small fw-bold">✨ Équipements disponibles</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2 p-2" style="background-color: rgba(25, 135, 84, 0.03); border-radius: 8px;">
+                                        <i class="fas fa-wifi me-2 text-custom-green"></i>
+                                        <small>WiFi haut débit</small>
+                                    </li>
+                                    <li class="mb-2 p-2" style="background-color: rgba(25, 135, 84, 0.03); border-radius: 8px;">
+                                        <i class="fas fa-tv me-2 text-custom-green"></i>
+                                        <small>Écran de projection</small>
+                                    </li>
+                                    <li class="mb-2 p-2" style="background-color: rgba(25, 135, 84, 0.03); border-radius: 8px;">
+                                        <i class="fas fa-video me-2 text-custom-green"></i>
+                                        <small>Système de visioconférence</small>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Question de réservation si disponible -->
+                            <div class="mt-4" id="reservationQuestion">
+                                <p class="mb-3 fw-bold text-center">
+                                    Souhaitez-vous utiliser cette salle ?
+                                </p>
+                                <button class="btn btn-custom-green w-100 fw-bold mb-2" onclick="window.location.href='reservation.html'">
+                                    <i class="fas fa-calendar-alt me-2"></i>
+                                    Oui, réserver maintenant
+                                </button>
+                                <button class="btn w-100 fw-bold" onclick="window.location.href='planning.html'" style="
+                                    background: linear-gradient(135deg, rgba(255, 193, 7, 0.15) 0%, rgba(255, 193, 7, 0.08) 100%);
+                                    border: 2px solid rgba(255, 193, 7, 0.4);
+                                    border-radius: 15px;
+                                    color: #856404;
+                                    transition: all 0.3s;
+                                " onmouseover="this.style.background='linear-gradient(135deg, rgba(255, 193, 7, 0.25) 0%, rgba(255, 193, 7, 0.15) 100%)'; this.style.borderColor='rgba(255, 193, 7, 0.6)'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 4px 12px rgba(255, 193, 7, 0.3)';" onmouseout="this.style.background='linear-gradient(135deg, rgba(255, 193, 7, 0.15) 0%, rgba(255, 193, 7, 0.08) 100%)'; this.style.borderColor='rgba(255, 193, 7, 0.4)'; this.style.transform='translateY(0)'; this.style.boxShadow='none';">
+                                    <i class="fas fa-calendar-check me-2"></i>
+                                    Consulter le planning
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vue 360 -->
+                <div class="col-lg-8">
+                    <div class="card shadow-lg h-100">
+                        <div class="card-header card-header-custom">
+                            <h6 class="mb-0 fw-bold">🔍 Visite 360 de la salle</h6>
+                        </div>
+                        <div class="card-body p-0 h-100" style="background-color: transparent;">
+                            <div class="vue-360">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1497366216548-37526070297c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920"
+                                    alt="Vue 360 de la salle"
+                                    style="border-radius: 0 0 15px 15px;"
+                                />
+                                <button class="overlay-360" onclick="openVirtualGallery()">
+                                    🔍 Cliquez pour la visite virtuelle
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="py-2">
+        <div class="container">
+            <div class="text-center">
+                <p class="mb-0 small text-white" style="opacity: 0.8;">
+                    &copy; <span id="year"></span> Ministère de la Fonction Publique, du Travail et de la Réforme du Service public. Tous droits réservés.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Galerie Virtuelle -->
+    <div id="virtualGalleryModal" class="virtual-gallery-modal">
+        <div class="gallery-container">
+            <!-- Bouton fermer -->
+            <button class="gallery-close-btn" onclick="closeVirtualGallery()">
+                ✕
+            </button>
+
+            <!-- En-tête -->
+            <div class="gallery-header">
+                <h3>🏢 Visite Virtuelle - Salle Manko</h3>
+                <p>Explorez la salle de réunion sous tous les angles</p>
+            </div>
+
+            <!-- Image principale -->
+            <div class="gallery-image-wrapper">
+                <img 
+                    id="galleryImage" 
+                    class="gallery-image" 
+                    src="" 
+                    alt="Galerie de la salle"
+                />
+            </div>
+
+            <!-- Description -->
+            <div class="gallery-description">
+                <p><strong id="galleryTitle">Vue de la salle</strong></p>
+                <p id="galleryDescription">Description de la vue</p>
+            </div>
+
+            <!-- Contrôles de navigation -->
+            <div class="gallery-controls">
+                <button id="prevBtn" class="gallery-nav-btn" onclick="previousImage()">
+                    <i class="fas fa-chevron-left me-2"></i> Précédent
+                </button>
+                
+                <div class="gallery-counter" id="galleryCounter">
+                    1 / 5
+                </div>
+
+                <button id="nextBtn" class="gallery-nav-btn" onclick="nextImage()">
+                    Suivant <i class="fas fa-chevron-right ms-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Scripts personnalisés -->
+    <script src="js/script.js"></script>
+</body>
+</html>
